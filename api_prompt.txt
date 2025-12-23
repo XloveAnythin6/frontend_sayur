@@ -1,0 +1,61 @@
+Prompt untuk AI/Developer Backend:
+
+"Bertindaklah sebagai Senior Backend Developer. Saya ingin Anda membuat RESTful API yang lengkap dan aman untuk aplikasi restoran/kasir.
+
+Berikut adalah spesifikasi Database Schema yang harus digunakan:
+
+### 1. Tabel Users (Untuk Login, Register, Profile)
+- `id`: PK, Auto Increment
+- `username`: String, Unique
+- `password`: String (Hashed)
+- `full_name`: String
+- `role`: String (admin/staff)
+- `created_at`: Datetime
+
+### 2. Tabel Categories (Kategori Menu)
+- `id`: PK, Auto Increment
+- `name`: String
+- `icon_path`: String
+
+### 3. Tabel Menu Items (Daftar Menu)
+- `id`: PK, Auto Increment
+- `category_id`: FK ke Categories
+- `name`: String
+- `description`: Text
+- `price`: Decimal/Double
+- `image_path`: String
+- `is_available`: Boolean (1/0)
+- `created_at`: Datetime
+
+---
+
+Tolong buatkan kode API (bisa menggunakan Node.js Express, Laravel, atau GoGin - *pilih salah satu yang paling optimal atau sesuai preferensi tim*) dengan fitur-fitur berikut:
+
+1.  **Authentication (Auth)**
+    *   `POST /api/auth/register`: Menerima username, password, full_name. Password harus di-hash (misal pakai bcrypt).
+    *   `POST /api/auth/login`: Menerima username, password. Return JWT Token jika valid.
+    *   **Middleware**: Buat middleware untuk memproteksi route di bawah ini agar hanya bisa diakses dengan Token yang valid.
+
+2.  **User Management**
+    *   `GET /api/user/profile`: Mengambil data user yang sedang login (berdasarkan token).
+    *   `PUT /api/user/profile`: Update data profile user.
+
+3.  **Menu Management (CRUD - Protected by Auth)**
+    *   **Categories**:
+        *   `GET /api/categories`: List semua kategori.
+        *   `POST /api/categories`: Tambah kategori baru.
+        *   `PUT /api/categories/:id`: Edit kategori.
+        *   `DELETE /api/categories/:id`: Hapus kategori.
+    *   **Menu Items**:
+        *   `GET /api/menus`: List semua menu (bisa filter by category_id).
+        *   `GET /api/menus/:id`: Detail menu.
+        *   `POST /api/menus`: Tambah menu baru (support upload gambar jika memungkinkan, atau path string dulu).
+        *   `PUT /api/menus/:id`: Edit menu.
+        *   `DELETE /api/menus/:id`: Hapus menu.
+
+**Persyaratan Tambahan:**
+*   Gunakan format JSON standar untuk response: `{ "status": true, "message": "...", "data": ... }`
+*   Validasi input request (misal: username tidak boleh kosong, harga harus angka).
+*   Error handling yang baik (try-catch, status code 400/401/404/500 yang sesuai).
+
+Silakan implementasikan struktur project yang rapi."
